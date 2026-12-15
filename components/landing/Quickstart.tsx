@@ -11,7 +11,7 @@ export default function Quickstart() {
             {" One command pulls the binary and the provider catalog. Write a minimal config, point an SDK at it, and you’re serving. No sudo, no runtime, no virtualenv. "}
           </p>
           {" "}
-          <a href={href("/docs/getting-started/")} className="btn">{"Full walkthrough →"}</a>
+          <a href={href("/docs/getting-started/")} className="btn">{"Full walkthrough"}</a>
         </div>
         <div className="qs-steps">
           <div className="qs-block">

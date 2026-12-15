@@ -1,10 +1,13 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
-import FlowPanel from "./FlowPanel";
+import { IsoHooks } from "./IsoScenes";
+
+import CardIcon from "./CardIcon";
 
 export default function Hooks() {
   return (
     <section className="hooks" id="hooks">
       <div className="core wrap">
+        <div className="iso-split">
         <div className="core-inner">
           <h2>{"Program the path."}</h2>
           <p>
@@ -18,21 +21,13 @@ export default function Hooks() {
             <strong>{"Busbar is where your AI middleware runs."}</strong>
           </p>
         </div>
-        <FlowPanel
-          label="Requests pass through Busbar hooks, taps and gates, on the way to every provider"
-          leftLabel="Your apps · any protocol"
-          left={[{ text: "OpenAI · Anthropic" }, { text: "Gemini · Bedrock" }, { text: "Cohere · Responses" }]}
-          tags={["Tap", "Gate"]}
-          tags2={["Reject", "Restrict", "Route", "Rewrite"]}
-          sub="normalized IR · one hop"
-          rightLabel="Every provider"
-          right={[{ text: "Anthropic · OpenAI" }, { text: "Gemini · Bedrock" }, { text: "+ more", more: true }]}
-        />
+        <IsoHooks />
+        </div>
       </div>
       <div className="features wrap">
         <div className="feature-grid feature-grid-3">
           <article className="feature">
-            <h3>{"Tap: watch every request"}</h3>
+            <h3><CardIcon name="eye" />{"Tap: watch every request"}</h3>
             <p>
               {"Fire-and-forget observers on the path. A tap sees the full request and response and never blocks the hop: feed a SIEM, a compliance archive, custom alerting, and more. It runs alongside the request, so nothing waits on it."}
             </p>
@@ -45,7 +40,7 @@ export default function Hooks() {
             </p>
           </article>
           <article className="feature">
-            <h3>{"Gate: decide on the path"}</h3>
+            <h3><CardIcon name="gate" />{"Gate: decide on the path"}</h3>
             <p>
               {"Fire-and-wait deciders that run before the request leaves. A gate can reject a call, restrict it to certain models, re-order or route it, or "}
               <strong>{"rewrite the request body outright"}</strong>
@@ -58,7 +53,7 @@ export default function Hooks() {
             </p>
           </article>
           <article className="feature">
-            <h3>{"Write once, run anywhere"}</h3>
+            <h3><CardIcon name="code" />{"Write once, run anywhere"}</h3>
             <p>
               {"Hooks fire on Busbar’s normalized IR, the one internal representation every protocol is translated into, losslessly. Write a hook once and it runs against all six wire protocols and every provider, "}
               <strong>{"with failover and circuit-breaking underneath it, in one hop."}</strong>

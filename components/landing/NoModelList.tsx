@@ -1,10 +1,11 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
 import { href } from "@/lib/site";
-import FlowPanel from "./FlowPanel";
+import { IsoModels } from "./IsoScenes";
 
 export default function NoModelList() {
   return (
     <section className="core wrap">
+      <div className="iso-split">
       <div className="core-inner">
         <h2>{"No model list to be on."}</h2>
         <p>
@@ -15,15 +16,8 @@ export default function NoModelList() {
           {". "}
         </p>
       </div>
-      <FlowPanel
-        label="Any SDK in, through Busbar, to the model names and backends you define"
-        leftLabel="Your SDK · any of six"
-        left={[{ text: "OpenAI · Anthropic" }, { text: "Gemini · Bedrock" }, { text: "Cohere · Responses" }]}
-        tags={["Translate", "Route"]}
-        sub="no catalog · no allowlist"
-        rightLabel="Your models"
-        right={[{ text: "Model names you define" }, { text: "Backends behind them" }, { text: "+ new on day one", more: true }]}
-      />
+      <IsoModels />
+      </div>
     </section>
   );
 }

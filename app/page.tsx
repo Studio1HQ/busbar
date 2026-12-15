@@ -12,6 +12,7 @@ import ReliabilityFirst from "@/components/landing/ReliabilityFirst";
 import Hooks from "@/components/landing/Hooks";
 import Quickstart from "@/components/landing/Quickstart";
 import Faq from "@/components/landing/Faq";
+import Cta from "@/components/landing/Cta";
 import Trust from "@/components/landing/Trust";
 import Footer from "@/components/landing/Footer";
 import Behaviors from "@/components/landing/Behaviors";
@@ -43,9 +44,11 @@ export default function Home() {
         <div className="sep" aria-hidden="true" />
         <Quickstart />
         <div className="sep" aria-hidden="true" />
+        <Trust />
+        <div className="sep" aria-hidden="true" />
         <Faq />
         <div className="sep" aria-hidden="true" />
-        <Trust />
+        <Cta />
         <div className="sep" aria-hidden="true" />
       </main>
       <Footer />

@@ -57,10 +57,9 @@ export default function Faq() {
         </p>
       </div>
       <div className="faq-list">
-        {faqs.map((f, i) => (
-          <details key={f.q} className="faq-item" open={i === 0}>
+        {faqs.map((f) => (
+          <details key={f.q} className="faq-item">
             <summary>
-              <span className="faq-n">{String(i + 1).padStart(2, "0")}</span>
               <span className="faq-q">{f.q}</span>
               <span className="faq-icon" aria-hidden="true" />
             </summary>

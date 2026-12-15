@@ -69,7 +69,6 @@ export default function Hero() {
             </span>
           </span>
           {" "}
-          <span className="hs-arr">{"→"}</span>
         </a>
       </div>
       <div className="wrap">
@@ -97,6 +96,9 @@ export default function Hero() {
               <path d="M0 110 H 120" />
               {" "}
               <path d="M0 190 C 70 190, 50 110, 120 110" />
+              <path className="pkt pkt-in" style={{ animationDelay: "0.00s" }} pathLength={100} d="M0 30 C 70 30, 50 110, 120 110" />
+              <path className="pkt pkt-in" style={{ animationDelay: "0.35s" }} pathLength={100} d="M0 110 H 120" />
+              <path className="pkt pkt-in" style={{ animationDelay: "0.70s" }} pathLength={100} d="M0 190 C 70 190, 50 110, 120 110" />
             </svg>
           </div>
           <div className="col col-busbar">
@@ -132,6 +134,9 @@ export default function Hero() {
               <path d="M0 110 H 120" />
               {" "}
               <path d="M0 110 C 70 110, 50 190, 120 190" />
+              <path className="pkt pkt-out" style={{ animationDelay: "1.25s" }} pathLength={100} d="M0 110 C 70 110, 50 30, 120 30" />
+              <path className="pkt pkt-out" style={{ animationDelay: "1.60s" }} pathLength={100} d="M0 110 H 120" />
+              <path className="pkt pkt-out" style={{ animationDelay: "1.95s" }} pathLength={100} d="M0 110 C 70 110, 50 190, 120 190" />
             </svg>
           </div>
           <div className="col col-providers">

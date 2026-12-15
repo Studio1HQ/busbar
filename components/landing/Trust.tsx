@@ -1,43 +1,37 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
-/* Keeps each " · " segment of a description on one line; text is unchanged. */
-function Segs({ text }: { text: string }) {
-  const parts = text.split(" · ");
-  return (
-    <>
-      {parts.map((p, i) => (
-        <span key={p}>
-          {i > 0 && <span className="seg-sep">{" · "}</span>}
-          <span className="seg">{p}</span>
-        </span>
-      ))}
-    </>
-  );
-}
+
+const items = [
+  { k: "One binary", v: "No Python runtime" },
+  { k: "Hardened", v: "SSRF guards · constant-time auth" },
+  { k: "Cross-platform", v: "Linux · macOS (Intel + ARM) · Windows" },
+  { k: "Measured", v: "83 µs added latency · verifiable per-request" },
+];
+
+const Check = () => (
+  <span className="trust-check" aria-hidden="true">
+    <svg viewBox="0 0 16 16"><path d="M4 8.5l2.5 2.5L12 5.5" /></svg>
+  </span>
+);
 
 export default function Trust() {
   return (
     <section className="trust">
-      <div className="wrap trust-grid">
-        <div className="trust-item">
-          <div className="trust-k">{"One binary"}</div>
-          <div className="trust-v"><Segs text={"No Python runtime"} /></div>
+      <div className="wrap">
+        <h2 className="trust-title">{"Built to pass a production review"}</h2>
+        <div className="trust-cards">
+          {items.map((it) => (
+            <div key={it.k} className="trust-card">
+              <div className="trust-k">{it.k}<Check /></div>
+              <ul className="trust-lines">
+                {it.v.split(" · ").map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
-        <div className="trust-item">
-          <div className="trust-k">{"Hardened"}</div>
-          <div className="trust-v"><Segs text={"SSRF guards · constant-time auth"} /></div>
-        </div>
-        <div className="trust-item">
-          <div className="trust-k">{"Cross-platform"}</div>
-          <div className="trust-v"><Segs text={"Linux · macOS (Intel + ARM) · Windows"} /></div>
-        </div>
-        <div className="trust-item">
-          <div className="trust-k">{"Measured"}</div>
-          <div className="trust-v"><Segs text={"83 µs added latency · verifiable per-request"} /></div>
-        </div>
-      </div>
-      <div className="wrap logo-cta">
-        <p>
-          {" Using Busbar? We’d love to put your logo here. "}
+        <p className="trust-note">
+          {"Using Busbar? We’d love to put your logo here. "}
           <a href="mailto:hello@getbusbar.com?subject=Featured%20logo%20on%20getbusbar.com">{"hello@getbusbar.com"}</a>
         </p>
       </div>

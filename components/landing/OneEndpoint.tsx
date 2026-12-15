@@ -1,20 +1,11 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
-import FlowPanel from "./FlowPanel";
+import { IsoRoute } from "./IsoScenes";
 
 export default function OneEndpoint() {
   return (
-    <section className="core wrap">
-      <div className="core-grid route-grid">
-        <FlowPanel
-          label="One request in any protocol; Busbar picks the fastest provider lane"
-          leftLabel="Your SDK"
-          left={[{ text: "request · any protocol" }]}
-          tags={["Translate", "Route", "Failover"]}
-          sub="fastest path · automatic"
-          rightLabel="Backends"
-          right={[{ text: "Anthropic", id: "route-node-0" }, { text: "OpenAI", id: "route-node-1" }, { text: "Gemini", id: "route-node-2" }]}
-          outIds={["route-out-0", "route-out-1", "route-out-2"]}
-        />
+    <section className="core wrap tinted">
+      <div className="iso-split">
+        <IsoRoute />
         <div className="core-inner">
           <h2>
             {"One endpoint."}

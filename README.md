@@ -17,7 +17,7 @@ npm run build    # production build
 | Path | What it holds |
 | --- | --- |
 | `app/page.tsx` | Section order |
-| `components/landing/` | One component per section, plus `FlowPanel` (shared flow chart), `AiLogo` (provider marks) and `Faq` |
+| `components/landing/` | One component per section, plus `Iso` / `IsoScenes` / `IsoSvg` (isometric illustrations), `AiLogo` (provider marks), `Faq` and `Cta` |
 | `app/styles/busbar.css` | The live site's original CSS, unchanged |
 | `app/styles/bachs.css`, `app/styles/monitor.css` | The revamp layers, applied in that order |
 | `public/brand/` | Official Busbar logos |

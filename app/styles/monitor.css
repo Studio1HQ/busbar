@@ -790,3 +790,92 @@ main h2::before, main h2::after { content: none !important; display: none !impor
 .trust-lines li + li { color: var(--muted); font-weight: 500; }
 .cta p { max-width: 860px; text-wrap: balance; }
 .trust-lines li + li { color: var(--slate); }
+
+/* =====================================================================
+   Production review: stat cards + benchmark bars (Busbar's published data)
+   ===================================================================== */
+.stat-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.stat-card {
+  border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  padding: 26px 26px 24px; display: flex; flex-direction: column; gap: 12px;
+}
+:root[data-theme="dark"] .stat-card,
+:root[data-theme="dark"] .bench-card { background: color-mix(in srgb, var(--card) 60%, var(--bg)); }
+.stat-v { font: 500 clamp(26px, 2.5vw, 36px)/1.1 var(--font-hd); letter-spacing: -.03em; color: var(--slate); }
+.stat-k { font: 600 11px/1.5 var(--font-ui); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.stat-card:last-child .stat-v { color: var(--accent-text); }
+
+.bench-grid { margin-top: 20px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.bench-card {
+  margin: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--card);
+  padding: 30px 32px 28px; display: flex; flex-direction: column;
+}
+.bench-title { font: 600 16px var(--font-ui); color: var(--slate); margin-bottom: 26px; }
+.bench-rows { margin: 0; display: grid; gap: 18px; }
+.bench-row { display: grid; grid-template-columns: 120px minmax(0, 1fr) 92px; align-items: center; gap: 18px; }
+.bench-row dt { font: 500 14px var(--font-ui); color: var(--muted); }
+.bench-row.is-us dt { color: var(--slate); font-weight: 600; }
+.bench-row dd { margin: 0; }
+.bench-track { height: 30px; border-radius: 8px; background: color-mix(in srgb, var(--slate) 6%, transparent); border: 1px solid var(--line); overflow: hidden; }
+.bench-bar { display: block; height: 100%; border-radius: 7px; background: color-mix(in srgb, var(--muted) 38%, transparent); }
+.bench-row.is-us .bench-bar { background: var(--acc); }
+.bench-val { font: 500 13px var(--font-code); color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.bench-row.is-us .bench-val { color: var(--slate); }
+.bench-note { margin: auto 0 0; padding-top: 24px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+
+.bench-foot {
+  margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: space-between; gap: 32px;
+}
+.bench-foot p { margin: 0; max-width: 820px; font-size: 15.5px; line-height: 1.6; color: var(--muted); }
+.bench-btn {
+  flex: none; display: inline-flex; align-items: center; height: 46px; padding: 0 24px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--card); color: var(--slate);
+  font: 600 15px var(--font-ui); text-decoration: none; transition: border-color .15s ease;
+}
+.bench-btn:hover { border-color: var(--muted); }
+.trust .trust-note { margin-top: 28px; }
+
+@media (max-width: 1000px) {
+  .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bench-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .stat-cards { grid-template-columns: 1fr; }
+  .bench-card { padding: 22px 18px; }
+  .bench-row { grid-template-columns: 96px minmax(0, 1fr) 78px; gap: 10px; }
+  .bench-row dt { font-size: 13px; }
+  .bench-foot { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+.bench-foot-text { display: grid; gap: 10px; }
+.bench-foot .trust-note { margin: 0 !important; text-align: left; font-size: 14px; }
+
+/* Benchmark bars: Busbar row carries a lime shade, tighter value column */
+.bench-row { grid-template-columns: 112px minmax(0, 1fr) 84px; gap: 16px; }
+.bench-track { height: 26px; border-radius: 7px; }
+.bench-bar { border-radius: 6px; }
+.bench-row.is-us .bench-track {
+  background: color-mix(in srgb, var(--acc) 12%, transparent);
+  border-color: color-mix(in srgb, var(--acc) 45%, var(--line));
+}
+.bench-row.is-us .bench-bar {
+  min-width: 12px; background: var(--acc);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--acc) 55%, transparent);
+}
+.bench-row.is-us dt, .bench-row.is-us .bench-val { color: var(--accent-text); font-weight: 600; }
+.bench-val { font-size: 13px; }
+@media (max-width: 700px) { .bench-row { grid-template-columns: 92px minmax(0, 1fr) 76px; gap: 10px; } }
+
+/* Stat card labels: each fact stays whole, separators only between facts */
+.stat-k { display: flex; flex-wrap: wrap; gap: 4px 0; text-transform: none; letter-spacing: 0; font-size: 13.5px; line-height: 1.5; color: var(--muted); }
+.stat-k span { white-space: nowrap; }
+.stat-k span + span::before { content: "·"; margin: 0 8px; color: color-mix(in srgb, var(--muted) 60%, transparent); }
+/* Facts on a single line on desktop */
+.stat-card { padding: 24px 22px 22px; }
+.stat-k { font-size: 13px; }
+.stat-k span + span::before { margin: 0 6px; }
+@media (min-width: 1360px) { .stat-k { flex-wrap: nowrap; white-space: nowrap; } }
+@media (max-width: 1359px) and (min-width: 561px) { .stat-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Busbar bench row: flat, no glow, same track as the others */
+.bench-row.is-us .bench-track { background: color-mix(in srgb, var(--line) 45%, transparent); border-color: transparent; }
+.bench-row.is-us .bench-bar { box-shadow: none; min-width: 6px; background: var(--acc); }

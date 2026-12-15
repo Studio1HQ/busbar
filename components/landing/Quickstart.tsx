@@ -1,5 +1,6 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
 import { href } from "@/lib/site";
+import { IsoQuickstart } from "./IsoScenes";
 
 export default function Quickstart() {
   return (
@@ -12,6 +13,9 @@ export default function Quickstart() {
           </p>
           {" "}
           <a href={href("/docs/getting-started/")} className="btn">{"Full walkthrough"}</a>
+          <div className="qs-art">
+            <IsoQuickstart />
+          </div>
         </div>
         <div className="qs-steps">
           <div className="qs-block">

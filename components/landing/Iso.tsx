@@ -122,17 +122,28 @@ export function Callout({
   return (
     <g className={`iso-callout${accent ? " is-accent" : ""}`}>
       <rect x={f(ax - 2)} y={f(ay - 2)} width={4} height={4} />
-      <line x1={f(ax)} y1={f(ay - 2)} x2={f(ax)} y2={f(ty + 3)} />
-      <text x={f(ax)} y={f(ty - (sub ? 9 : 0))} textAnchor={align}>{text}</text>
-      {sub && <text className="sub" x={f(ax)} y={f(ty)} textAnchor={align}>{sub}</text>}
+      {up >= 0 ? (
+        <>
+          <line x1={f(ax)} y1={f(ay - 2)} x2={f(ax)} y2={f(ty + 3)} />
+          <text x={f(ax)} y={f(ty - (sub ? 9 : 0))} textAnchor={align}>{text}</text>
+          {sub && <text className="sub" x={f(ax)} y={f(ty)} textAnchor={align}>{sub}</text>}
+        </>
+      ) : (
+        /* Downward label: the leader stops above the text instead of running through it. */
+        <>
+          <line x1={f(ax)} y1={f(ay + 2)} x2={f(ax)} y2={f(ty - 3)} />
+          <text x={f(ax)} y={f(ty + 8)} textAnchor={align}>{text}</text>
+          {sub && <text className="sub" x={f(ax)} y={f(ty + 17)} textAnchor={align}>{sub}</text>}
+        </>
+      )}
     </g>
   );
 }
 
-export function IsoFigure({ viewBox, label, children, className = "" }: { viewBox: string; label: string; children: ReactNode; className?: string }) {
+export function IsoFigure({ viewBox, label, children, className = "", fit = false }: { viewBox: string; label: string; children: ReactNode; className?: string; fit?: boolean }) {
   return (
     <figure className={`iso-figure ${className}`}>
-      <IsoSvg viewBox={viewBox} label={label} frame={[484, 364]}>{children}</IsoSvg>
+      <IsoSvg viewBox={viewBox} label={label} frame={fit ? undefined : [484, 364]} pad={fit ? 18 : undefined}>{children}</IsoSvg>
     </figure>
   );
 }

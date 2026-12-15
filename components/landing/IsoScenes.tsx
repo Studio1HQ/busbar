@@ -197,3 +197,17 @@ export function ArtUniversal() {
     </Mini>
   );
 }
+
+/* Quickstart: one binary on your own infrastructure. A single object, no flow;
+   labels sit symmetrically so the drawing stays centred at every width. */
+export function IsoQuickstart() {
+  return (
+    <IsoFigure fit viewBox="-130 -80 260 270" label="One Busbar binary running on your own infrastructure: no sudo, no runtime, serving on port 8080.">
+      <Slab x={0} y={0} w={130} d={130} h={5} />
+      <Slab x={12} y={12} z={5} w={106} d={106} h={2} tone="ghost" />
+      <Core x={33} y={33} w={64} d={64} h={40} />
+      <Callout at={[33, 33, 47]} up={30} text="One binary" sub="no sudo · no runtime · serving on :8080" align="middle" accent />
+      <Callout at={[130, 130, 0]} up={-16} text="Your infrastructure" sub="Linux · macOS · Windows" align="middle" />
+    </IsoFigure>
+  );
+}

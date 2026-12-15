@@ -879,3 +879,76 @@ main h2::before, main h2::after { content: none !important; display: none !impor
 /* Busbar bench row: flat, no glow, same track as the others */
 .bench-row.is-us .bench-track { background: color-mix(in srgb, var(--line) 45%, transparent); border-color: transparent; }
 .bench-row.is-us .bench-bar { box-shadow: none; min-width: 6px; background: var(--acc); }
+
+/* Quickstart: line-art under the copy fills the left column */
+.qs-art { margin-top: 40px; }
+.qs-art .iso-figure { margin: 0; }
+@media (max-width: 900px) { .qs-art { margin-top: 28px; } }
+/* Quickstart art: drawing fills the panel; panel bottom level with the last code block */
+@media (min-width: 901px) {
+  .quickstart .qs-copy { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; }
+  .qs-art { margin-top: auto; padding-top: 40px; width: 100%; }
+}
+.qs-art .iso-figure { padding: 28px 36px; }
+
+/* Firecrawl-style junctions: a small "+" where every section line meets a side rail */
+.sep { position: relative; overflow: visible; }
+.sep::before, .sep::after {
+  content: ""; position: absolute; top: -5px; width: 9px; height: 9px; pointer-events: none;
+  background:
+    linear-gradient(var(--muted), var(--muted)) 4px 0 / 1px 9px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) 0 4px / 9px 1px no-repeat;
+  opacity: .7;
+}
+.sep::before { left: calc(max(12px, calc(50% - var(--page-w) / 2)) - 4px); }
+.sep::after { right: calc(max(12px, calc(50% - var(--page-w) / 2)) - 4px); }
+
+/* Junctions: a soft four-point star where section lines meet the side rails (Firecrawl style) */
+.sep::before, .sep::after {
+  top: -11px; width: 23px; height: 23px; opacity: 1;
+  background: color-mix(in srgb, var(--slate) 30%, transparent);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sep::before { left: calc(max(12px, calc(50% - var(--page-w) / 2)) - 11px); }
+.sep::after { right: calc(max(12px, calc(50% - var(--page-w) / 2)) - 11px); }
+
+/* Junction stars: solid (lines never show through), above the rails, on every
+   horizontal line that meets them: section dividers, navbar bottom, footer top. */
+:root {
+  --star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0C12.6 8 16 11.4 24 12C16 12.6 12.6 16 12 24C11.4 16 8 12.6 0 12C8 11.4 11.4 8 12 0Z'/%3E%3C/svg%3E");
+  --star-c: color-mix(in srgb, var(--slate) 34%, var(--bg));
+  --star-l: calc(max(12px, calc(50% - var(--page-w) / 2)) - 11px);
+}
+.sep::before, .sep::after,
+.nav-star::before, .nav-star::after,
+.footer::before, .footer::after {
+  content: ""; position: absolute; top: -11px; width: 23px; height: 23px; z-index: 61; pointer-events: none;
+  background: var(--star-c); opacity: 1;
+  -webkit-mask: var(--star) center / contain no-repeat; mask: var(--star) center / contain no-repeat;
+}
+.sep::before, .nav-star::before, .footer::before { left: var(--star-l); right: auto; }
+.sep::after, .nav-star::after, .footer::after { right: var(--star-l); left: auto; }
+.footer::before { height: 23px; }
+.nav-star { position: absolute; left: 0; right: 0; bottom: 0; height: 0; pointer-events: none; }
+.nav-star::before, .nav-star::after { top: -11px; }
+.nav { z-index: 61; }
+/* Quickstart art fills the space left under the copy, never taller than the code column */
+@media (min-width: 901px) {
+  .qs-art { margin-top: 0; padding-top: 40px; flex: 1 1 0; min-height: 300px; display: flex; }
+  .qs-art .iso-figure { flex: 1; position: relative; min-height: 0; padding: 0; }
+  .qs-art .iso-figure svg { position: absolute; inset: 24px 28px; width: calc(100% - 56px); height: calc(100% - 48px); }
+}
+/* Navbar sits above the rails (so its junction stars show), so it draws the rails itself */
+.nav {
+  background-image:
+    linear-gradient(var(--rail), var(--rail)),
+    linear-gradient(var(--rail), var(--rail));
+  background-size: 1px 100%, 1px 100%;
+  background-position: var(--rail-x) 0, calc(100% - var(--rail-x)) 0;
+  background-repeat: no-repeat;
+}
+@media (min-width: 701px) {
+  .qs-art .iso-callout text { font-size: 8.4px; }
+  .qs-art .iso-callout text.sub { font-size: 8.4px; }
+}

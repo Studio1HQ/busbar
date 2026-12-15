@@ -952,3 +952,17 @@ main h2::before, main h2::after { content: none !important; display: none !impor
   .qs-art .iso-callout text { font-size: 8.4px; }
   .qs-art .iso-callout text.sub { font-size: 8.4px; }
 }
+
+/* Navbar call to action, top right, after the GitHub stars */
+.nav-links a.nav-cta {
+  display: inline-flex; align-items: center; height: 34px; padding: 0 14px; margin-left: 4px;
+  border-radius: 8px; font-weight: 600; font-size: 13.5px; letter-spacing: -.005em;
+  background: var(--acc); color: #0f172a; border: 1px solid color-mix(in srgb, var(--acc) 70%, #000);
+  transition: background .15s ease;
+}
+.nav-links a.nav-cta:hover { background: color-mix(in srgb, var(--acc) 86%, #fff); color: #0f172a; }
+@media (max-width: 900px) {
+  .nav-links a.nav-cta { justify-content: center; margin: 8px 0 0; height: 40px; }
+}
+:root[data-theme] .nav .nav-links a.nav-cta,
+:root[data-theme] .nav .nav-links a.nav-cta:hover { color: #0f172a; opacity: 1; }

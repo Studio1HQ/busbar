@@ -84,6 +84,8 @@ export default async function Nav() {
               <span data-star-count>{stars}</span>
             </span>
           </a>
+          {" "}
+          <a href={href("/docs/getting-started/")} className="nav-cta">{"Get started"}</a>
         </nav>
       </div>
     </header>

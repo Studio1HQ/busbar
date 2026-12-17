@@ -50,6 +50,7 @@ export default function Trust() {
   return (
     <section className="trust">
       <div className="wrap">
+        <p className="chapter" data-aux="peacock">{"Prove it"}</p>
         <h2 className="trust-title">{"Built to pass a production review"}</h2>
         <div className="stat-cards">
           {facts.map((f) => (

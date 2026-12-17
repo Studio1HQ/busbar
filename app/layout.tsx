@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist_Mono, Inter, Manrope } from "next/font/google";
+import { Geist, Geist_Mono, Newsreader } from "next/font/google";
 import "./styles/busbar.css";
 import "./styles/bachs.css";
 import "./styles/monitor.css";
+import "./styles/vartalap.css";
 
-// Type system: Manrope for text, Inter for headings, Geist Mono for code.
-const manrope = Manrope({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-text", display: "swap" });
-const inter = Inter({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-display", display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-code", display: "swap" });
+// Type system (from the Vartalap reference): Newsreader serif for headings,
+// Geist for text, Geist Mono for small labels and code.
+const geist = Geist({ subsets: ["latin"], variable: "--font-text", display: "swap" });
+const serif = Newsreader({ subsets: ["latin"], variable: "--font-display", axes: ["opsz"], display: "swap" });
+const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-mono-ui", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getbusbar.com"),
@@ -37,7 +39,7 @@ const jsonLd = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${manrope.variable} ${inter.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${serif.variable} ${geistMono.variable}`} suppressHydrationWarning>
       <body>
         <Script id="busbar-theme-boot" strategy="beforeInteractive">{themeBoot}</Script>
         {children}

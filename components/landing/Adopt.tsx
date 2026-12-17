@@ -6,6 +6,7 @@ export default function Adopt() {
     <section className="adopt wrap" id="adopt">
       <div className="adopt-grid">
         <div className="adopt-copy">
+          <p className="chapter" data-aux="rani">{"Adopt"}</p>
           <h2>{"Adopting it is a two-line swap."}</h2>
           <p className="adopt-slide is-active" data-adopt-copy="0">
             {"Already speak "}
@@ -36,9 +37,6 @@ export default function Adopt() {
             {"On the "}
             <strong className="adopt-proto">{"OpenAI Responses"}</strong>
             {" API? Same SDK, same two lines. The request, left as a Responses call, may have been served by Cohere and came back as Responses, translated both ways."}
-          </p>
-          <p className="adopt-kicker">
-            <strong>{"The model name is a config value, not a code dependency."}</strong>
           </p>
           <div className="adopt-dots" aria-label="Choose an SDK">
             <button type="button" data-adopt-dot="0" aria-current="true"><AiLogo name="OpenAI" />OpenAI</button>

@@ -4,6 +4,7 @@ import CardIcon from "./CardIcon";
 export default function ReliabilityFirst() {
   return (
     <section className="features wrap tinted">
+      <p className="chapter" data-aux="rani">{"Stay up"}</p>
       <h2 className="section-title">{"Built reliability-first"}</h2>
       <div className="feature-grid feature-grid-3">
         <article className="feature">

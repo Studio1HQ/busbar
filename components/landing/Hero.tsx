@@ -104,8 +104,7 @@ export default function Hero() {
           <div className="col col-busbar">
             <div className="busbar-box">
               <div className="bb-title">
-                <img src="/brand/busbar-mark-dark.svg" alt="" width="26" height="26" />
-                {" Busbar"}
+                <img className="bb-lockup" src="/brand/busbar-lockup-dark.svg" alt="Busbar" width="102" height="32" />
               </div>
               <div className="bb-tags">
                 <span>{"Translate"}</span>

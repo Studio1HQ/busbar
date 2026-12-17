@@ -9,6 +9,7 @@ export default function Hooks() {
       <div className="core wrap">
         <div className="iso-split">
         <div className="core-inner">
+          <p className="chapter" data-aux="saffron">{"Extend"}</p>
           <h2>{"Program the path."}</h2>
           <p>
             {" Reliability earns Busbar a spot between your app and your models. "}

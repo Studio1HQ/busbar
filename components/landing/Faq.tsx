@@ -48,6 +48,7 @@ export default function Faq() {
   return (
     <section className="faq core wrap" id="faq">
       <div className="faq-head">
+        <p className="chapter" data-aux="indigo">{"Ask"}</p>
         <h2>{"Frequently asked questions"}</h2>
         <p>
           {"Straight answers on models, providers, failover, state, and licensing. "}

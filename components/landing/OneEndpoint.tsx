@@ -7,6 +7,7 @@ export default function OneEndpoint() {
       <div className="iso-split">
         <IsoRoute />
         <div className="core-inner">
+          <p className="chapter" data-aux="peacock">{"Route"}</p>
           <h2>
             {"One endpoint."}
             <br />

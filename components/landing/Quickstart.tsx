@@ -7,6 +7,7 @@ export default function Quickstart() {
     <section className="quickstart">
       <div className="wrap qs-grid">
         <div className="qs-copy">
+          <p className="chapter" data-aux="marigold">{"Run it"}</p>
           <h2>{"Running in 60 seconds"}</h2>
           <p>
             {" One command pulls the binary and the provider catalog. Write a minimal config, point an SDK at it, and you’re serving. No sudo, no runtime, no virtualenv. "}

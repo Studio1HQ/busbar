@@ -7,6 +7,7 @@ export default function NoModelList() {
     <section className="core wrap">
       <div className="iso-split">
       <div className="core-inner">
+        <p className="chapter" data-aux="marigold">{"Any model"}</p>
         <h2>{"No model list to be on."}</h2>
         <p>
           {" Busbar isn’t another proxy with a curated model catalog. You define a model name and the backends behind it. There’s no privileged protocol and no allowlist to wait for. Providers speak about six languages between them; Busbar speaks all six, so "}

@@ -532,3 +532,9 @@ main > section .qs-art .iso-figure { border: 0 !important; background: transpare
 
 /* ---------- Trust: footnote box shares the benchmark cells' surface ---------- */
 .trust .bench-foot { background: transparent !important; margin-top: 0 !important; }
+
+/* ---------- One endpoint illustration: same deep blue panel as the others ---------- */
+main > section.core .iso-figure { background: var(--bg) !important; }
+
+/* ---------- Trust: footnote is its own box, spaced below the benchmark grid ---------- */
+.trust .bench-foot { margin-top: 24px !important; border-top: 1px solid var(--line) !important; }

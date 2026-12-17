@@ -2,7 +2,7 @@
 
 A redesign of the [getbusbar.com](https://getbusbar.com) landing page, built with Next.js. It keeps the live site's structure and copy and replaces the visual design.
 
-<img src="docs/website-2026-12-17.png" alt="Busbar landing page, full page from navbar to footer" width="100%">
+<img src="docs/website-2026-12-17b.png" alt="Busbar landing page, full page from navbar to footer" width="100%">
 
 ## Run it
 

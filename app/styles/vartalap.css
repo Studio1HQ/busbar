@@ -529,3 +529,6 @@ main > section .qs-art .iso-figure { border: 0 !important; background: transpare
 }
 .qs-art .iso-callout text { font-size: 9px !important; letter-spacing: .06em; }
 .qs-art .iso-callout text.sub { font-size: 7.6px !important; letter-spacing: .02em; }
+
+/* ---------- Trust: footnote box shares the benchmark cells' surface ---------- */
+.trust .bench-foot { background: transparent !important; margin-top: 0 !important; }

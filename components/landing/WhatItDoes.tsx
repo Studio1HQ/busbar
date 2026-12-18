@@ -7,7 +7,7 @@ import { useEffect, useState, type ReactNode } from "react";
 
 type Line = { who: string; text: string };
 
-const STEPS: { title: string; label: string; status: string; body: ReactNode; enables: string; lines: Line[] }[] = [
+export const STEPS: { title: string; label: string; status: string; body: ReactNode; enables: string; lines: Line[] }[] = [
   {
     title: "Observability",
     label: "Observe",
@@ -83,7 +83,7 @@ const STEPS: { title: string; label: string; status: string; body: ReactNode; en
   },
 ];
 
-const FIELDS = [
+export const FIELDS = [
   ["Metered", "By pool, protocol, outcome", 0],
   ["Admitted", "Every limit under cap", 1],
   ["Credential", "Held by Busbar", 2],

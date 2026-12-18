@@ -1,6 +1,7 @@
 /* Generated from clone.html (getbusbar.com) by html2jsx.py, structure kept 1:1. */
 import { href } from "@/lib/site";
 import { AiLogo, Labeled } from "./AiLogo";
+import HeroStreams from "./HeroStreams";
 
 export default function Hero() {
   return (
@@ -81,6 +82,8 @@ export default function Hero() {
           <span className="cap">{"Rerank"}</span>
         </div>
         <div className="diagram hero-diagram">
+          <HeroStreams side="in" />
+          <HeroStreams side="out" />
           <div className="col col-clients">
             <div className="col-label">{"Any client · 6 protocols · 6 capabilities"}</div>
             <div className="node"><Labeled text="OpenAI · Anthropic" /></div>

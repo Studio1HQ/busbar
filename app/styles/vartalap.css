@@ -538,3 +538,105 @@ main > section.core .iso-figure { background: var(--bg) !important; }
 
 /* ---------- Trust: footnote is its own box, spaced below the benchmark grid ---------- */
 .trust .bench-foot { margin-top: 24px !important; border-top: 1px solid var(--line) !important; }
+
+/* =====================================================================
+   Motion & depth pass (inspired by mem0 / supermemory / boat):
+   hero streams, 3D entrance + pointer tilt, scroll reveal, living
+   illustrations, bracketed labels, card spotlight. Brand colours only.
+   ===================================================================== */
+
+/* ---------- Bracketed chapter labels: [ CONTROL ] ---------- */
+.chapter { gap: 8px !important; color: color-mix(in srgb, var(--slate) 78%, transparent) !important; }
+.chapter::before, .chapter::after {
+  width: auto !important; height: auto !important; background: none !important;
+  font: 400 12px var(--font-label); color: var(--aux-indigo);
+}
+.chapter::before { content: "[" !important; margin-right: 2px; }
+.chapter::after { content: "]"; margin-left: 2px; }
+.chapter[data-aux="rani"]::before, .chapter[data-aux="rani"]::after { color: var(--aux-rani); }
+.chapter[data-aux="saffron"]::before, .chapter[data-aux="saffron"]::after { color: var(--aux-saffron); }
+.chapter[data-aux="marigold"]::before, .chapter[data-aux="marigold"]::after { color: var(--aux-marigold); }
+.chapter[data-aux="peacock"]::before, .chapter[data-aux="peacock"]::after { color: var(--aux-peacock); }
+.chapter[data-aux="indigo"]::before, .chapter[data-aux="indigo"]::after { color: var(--aux-indigo); }
+
+/* ---------- Hero streams ---------- */
+.hero .hero-diagram { position: relative; overflow: visible; }
+.hero-streams {
+  position: absolute; top: 0; bottom: 0; width: calc(50vw - 50%); height: 100%;
+  pointer-events: none; z-index: -1; overflow: visible;
+}
+.hero-streams-in { right: calc(100% - 1px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.hero-streams-out { left: calc(100% - 1px); -webkit-mask-image: linear-gradient(270deg, transparent, #000 45%); mask-image: linear-gradient(270deg, transparent, #000 45%); }
+.hs-line { fill: none; stroke: color-mix(in srgb, var(--slate) 16%, transparent); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.hs-line.is-dashed { stroke-dasharray: 2 7; stroke: color-mix(in srgb, var(--slate) 24%, transparent); }
+.hs-packet {
+  fill: none; stroke: var(--acc); stroke-width: 2; stroke-linecap: round; vector-effect: non-scaling-stroke;
+  stroke-dasharray: 5 95; stroke-dashoffset: 100; opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hs-packet { animation: hs-run 3s linear infinite; }
+}
+@keyframes hs-run {
+  0% { stroke-dashoffset: 100; opacity: 0; }
+  8% { opacity: .95; }
+  88% { opacity: .95; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+:root[data-theme="light"] .hs-packet { stroke: color-mix(in srgb, var(--acc) 70%, #3f6212); }
+@media (max-width: 900px) { .hero-streams { display: none; } }
+
+/* ---------- Hero diagram: 3D entrance and pointer tilt ---------- */
+.hero .hero-diagram {
+  --rx: 0deg; --ry: 0deg;
+  transform: perspective(1400px) rotateX(var(--rx)) rotateY(var(--ry));
+  transform-style: preserve-3d; transition: transform .5s cubic-bezier(.2,.7,.2,1);
+}
+.hero .hero-diagram[data-tilt="on"] { transition: transform .12s linear; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero .hero-diagram { animation: hero-tilt-in 1.1s cubic-bezier(.2,.7,.2,1) .3s backwards !important; }
+}
+@keyframes hero-tilt-in {
+  from { opacity: 0; transform: perspective(1400px) rotateX(22deg) translateY(36px) scale(.96); }
+  to { opacity: 1; transform: perspective(1400px) rotateX(0) rotateY(0); }
+}
+
+/* ---------- Illustrations: tilt, flowing wires, floating core ---------- */
+.iso-figure { --rx: 0deg; --ry: 0deg; perspective: 1200px; }
+.iso-figure svg { transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.iso-figure[data-tilt="on"] svg { transition: transform .15s linear; }
+@media (prefers-reduced-motion: no-preference) {
+  .iso-wire .w-flow { opacity: .85; animation: iso-flow 1.4s linear infinite; }
+  .iso-core { transform-box: fill-box; transform-origin: center; animation: iso-float 5.5s ease-in-out infinite; }
+  .iso-figure .iso-stack .iso-top-unit { transform-box: fill-box; animation: iso-float 6.5s ease-in-out -2s infinite; }
+}
+@keyframes iso-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+
+/* ---------- Scroll reveal ---------- */
+[data-rv] {
+  transition: opacity .9s cubic-bezier(.2,.7,.2,1), translate .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
+  transition-delay: calc(var(--rv-i, 0) * 80ms);
+}
+[data-rv="out"] { opacity: 0; translate: 0 22px; filter: blur(4px); }
+[data-rv="in"] { opacity: 1; translate: 0 0; filter: none; }
+
+/* ---------- Cards: cursor spotlight and a lime edge that sweeps in ---------- */
+.features .feature-grid > .feature { position: relative; isolation: isolate; transition: background-color .3s ease; }
+.features .feature-grid > .feature::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), color-mix(in srgb, var(--acc) 9%, transparent), transparent 65%);
+}
+.features .feature-grid > .feature::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--acc);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); pointer-events: none;
+}
+.features .feature-grid > .feature:hover::before { opacity: 1; }
+.features .feature-grid > .feature:hover::after { transform: scaleX(1); }
+.features .feature-grid > .feature:hover .card-icon { transform: translateY(-2px); }
+.features .feature .card-icon { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rv] { opacity: 1 !important; translate: none !important; filter: none !important; }
+  .hero .hero-diagram, .iso-figure svg { transform: none !important; }
+}
+.chapter { gap: 6px !important; }
+.chapter::before, .chapter::after { margin: 0 !important; }

@@ -10,6 +10,29 @@ export default function Behaviors() {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const cleanups: (() => void)[] = [];
 
+    // Nav dropdowns: hover opens them on desktop (CSS); click/tap toggles, Escape or outside click closes.
+    const dds = Array.from(document.querySelectorAll<HTMLElement>(".nav-dd"));
+    const closeDds = (except?: HTMLElement) => dds.forEach((d) => {
+      if (d === except) return;
+      d.classList.remove("open");
+      d.querySelector(".dd-btn")?.setAttribute("aria-expanded", "false");
+    });
+    const onDdClick = (e: Event) => {
+      const t = e.target as Element;
+      const b = t.closest(".dd-btn");
+      if (b) {
+        const d = b.closest<HTMLElement>(".nav-dd")!;
+        const open = !d.classList.contains("open");
+        closeDds(d);
+        d.classList.toggle("open", open);
+        b.setAttribute("aria-expanded", String(open));
+      } else if (!t.closest(".dd-panel")) closeDds();
+    };
+    const onDdKey = (e: KeyboardEvent) => { if (e.key === "Escape") closeDds(); };
+    document.addEventListener("click", onDdClick);
+    document.addEventListener("keydown", onDdKey);
+    cleanups.push(() => { document.removeEventListener("click", onDdClick); document.removeEventListener("keydown", onDdKey); });
+
     // Mobile hamburger: toggle the nav dropdown; close on link tap or Escape.
     const btn = document.querySelector<HTMLButtonElement>(".nav-toggle");
     const links = document.getElementById("nav-links");
@@ -52,7 +75,8 @@ export default function Behaviors() {
       const frames = Array.from(rot.querySelectorAll(".hs-frame"));
       if (frames.length > 1) {
         const seq: Element[] = [];
-        for (let f = 1; f < frames.length; f++) seq.push(frames[0], frames[f]);
+        if (rot.dataset.seq === "cycle") seq.push(...frames);
+        else for (let f = 1; f < frames.length; f++) seq.push(frames[0], frames[f]);
         let i = 0;
         const t = setInterval(() => {
           seq[i].classList.remove("on");
@@ -123,18 +147,19 @@ export default function Behaviors() {
     const onCopy = (e: Event) => {
       const b = (e.target as Element).closest<HTMLButtonElement>("[data-copy]");
       if (!b) return;
-      const pre = b.closest(".code-card, .qs-block")?.querySelector("pre");
+      const pre = b.closest("[data-codebox], .code-card, .qs-block")?.querySelector("pre");
       if (!pre) return;
       const text = (pre.textContent || "")
         .split("\n")
         .filter((l) => !l.trimStart().startsWith("- "))
-        .map((l) => l.replace(/^\+ ?/, ""))
+        .map((l) => l.replace(/^\+ ?/, "").replace(/^\$ /, ""))
         .join("\n")
         .trim();
       navigator.clipboard?.writeText(text);
       b.dataset.done = "";
-      b.textContent = "Copied";
-      setTimeout(() => { delete b.dataset.done; b.textContent = "Copy"; }, 1400);
+      const icon = b.classList.contains("copy-ico");
+      if (!icon) b.textContent = "Copied";
+      setTimeout(() => { delete b.dataset.done; if (!icon) b.textContent = "Copy"; }, 1400);
     };
     document.addEventListener("click", onCopy);
     cleanups.push(() => document.removeEventListener("click", onCopy));

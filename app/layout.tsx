@@ -1,16 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono, Newsreader } from "next/font/google";
-import "./styles/busbar.css";
-import "./styles/bachs.css";
-import "./styles/monitor.css";
-import "./styles/vartalap.css";
+import { Host_Grotesk, Inter, IBM_Plex_Mono } from "next/font/google";
+import "./styles/va.css";
 
-// Type system (from the Vartalap reference): Newsreader serif for headings,
-// Geist for text, Geist Mono for small labels and code.
-const geist = Geist({ subsets: ["latin"], variable: "--font-text", display: "swap" });
-const serif = Newsreader({ subsets: ["latin"], variable: "--font-display", axes: ["opsz"], display: "swap" });
-const geistMono = Geist_Mono({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-mono-ui", display: "swap" });
+// Type system (as voltagent.dev): Host Grotesk for text and headings, IBM Plex Mono for code and labels.
+const host = Host_Grotesk({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--font-host", display: "swap" });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const plex = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://getbusbar.com"),
@@ -39,7 +35,7 @@ const jsonLd = [
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geist.variable} ${serif.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${host.variable} ${inter.variable} ${plex.variable}`} suppressHydrationWarning>
       <body>
         <Script id="busbar-theme-boot" strategy="beforeInteractive">{themeBoot}</Script>
         {children}
